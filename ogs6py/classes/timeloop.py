@@ -61,7 +61,7 @@ class TimeLoop(build_tree.BuildTree):
                         output_pair['pair' + str(i)] = self.populate_tree('pair', children={})
                         output_pair['pair' + str(i)]['children']['repeat'] = self.populate_tree(
                                 'repeat', text=repeat, children={})
-                        output_pair['pair' + str(i)]['children']['each_steps'] = self.populate_tree(
+                        output_pair[str(i) + 'pair']['children']['each_steps'] = self.populate_tree(
                                 'each_steps',text=self.output["each_steps"][i], children={})
                     output['variables'] = self.populate_tree('variables', children={})
                     for i, variable in enumerate(self.output["variables"]):
@@ -70,7 +70,7 @@ class TimeLoop(build_tree.BuildTree):
                     if 'meshes' in self.output:
                         output['meshes'] = self.populate_tree('meshes', children={})
                         for i, mesh in enumerate(self.output["meshes"]):
-                            output['meshes']['children']['mesh'+str(i)] = self.populate_tree(
+                            output['meshes']['children'][str(i)+'mesh'] = self.populate_tree(
                                     'mesh',text= mesh, children={})
             return output
 
