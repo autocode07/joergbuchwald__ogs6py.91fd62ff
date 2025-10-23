@@ -108,15 +108,14 @@ class OGS:
             parent_element.remove(self.include_elements[i])
 
     def _get_root(self):
+        for occurrence in all_occurrences:
+            self.include_files.append(occurrence.attrib["file"])
         if self.tree is None:
             if self.inputfile is not None:
                 self.tree = ET.parse(self.inputfile)
             else:
                 raise RuntimeError("No input file given.")
-        root = self.tree.getroot()
         all_occurrences = root.findall(".//include")
-        for occurrence in all_occurrences:
-            self.include_files.append(occurrence.attrib["file"])
         for i, occurrence in enumerate(all_occurrences):
             _tree = ET.parse(self.include_files[i])
             _root = _tree.getroot()
@@ -129,6 +128,7 @@ class OGS:
                 if child not in children_before:
                     self.include_elements.append(child)
         return root
+        root = self.tree.getroot()
 
     @classmethod
     def _get_parameter_pointer(cls, root, name, xpath):
