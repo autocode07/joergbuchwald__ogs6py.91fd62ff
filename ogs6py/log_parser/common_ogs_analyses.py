@@ -75,27 +75,24 @@ def analysis_simulation(df):
 
 
 def analysis_convergence_newton_iteration(df):
-    dfe_newton_iteration = df.copy()
+    """TODO: Implement this function"""
     interest = ['dx', 'x', 'dx_x']
-    if 'coupling_iteration' in df:
-        context = ['time_step', 'coupling_iteration', 'process',
-                   'iteration_number']
-        if 'component' in df.columns:
-            context.append('component')
-        check_input(df, interest, context)
-        # Eliminate all entries for coupling iteration (not of interest in this study)
-        dfe_newton_iteration['coupling_iteration'] = dfe_newton_iteration.groupby('mpi_process')[
-            ['coupling_iteration']].fillna(method='bfill')
-        dfe_newton_iteration = dfe_newton_iteration[~dfe_newton_iteration['coupling_iteration_process'].notna()]
-        dfe_newton_iteration = dfe_newton_iteration.dropna(subset=['x'])
-
-        pt = dfe_newton_iteration.pivot_table(interest, context)
-
-    else:
-        context = ['time_step', 'process', 'iteration_number', 'component']
-        check_input(df, interest, context)
-        pt = dfe_newton_iteration.pivot_table(interest, context)
-
+    context = ['time_step', 'iteration_number']
+    if 'component' in df.columns:
+        context.append('component')
+    check_input(df, interest, context)
+    
+    # Create a copy to avoid modifying the original dataframe
+    dfe_convergence_newton = df.copy()
+    
+    # Forward fill iteration_number within each mpi_process group
+    dfe_convergence_newton['iteration_number'] = \
+        dfe_convergence_newton.groupby('mpi_process')[['iteration_number']].fillna(method='ffill')
+    
+    # Drop rows that don't have convergence data
+    dfe_convergence_newton = dfe_convergence_newton.dropna(subset=['x'])
+    
+    pt = dfe_convergence_newton.pivot_table(interest, context)
     check_output(pt, interest, context)
     return pt
 
