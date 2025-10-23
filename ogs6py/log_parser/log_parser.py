@@ -58,19 +58,6 @@ def parse_file(file_name, maximum_lines=None, force_parallel=False):
     patterns = [(compile_re(k), v) for k, v in ogs_res]
 
     number_of_lines_read = 0
-    with open(file_name) as file:
-        lines = iter(file)
-        records = list()
-        for line in lines:
-            number_of_lines_read += 1
-
-            if (maximum_lines is not None) and (maximum_lines > number_of_lines_read):
-                break
-
-            for key, value in patterns:
-                if r := try_match(line, number_of_lines_read, key, value):
-                    records.append(value(*r))
-                    break
 
     return records
 
