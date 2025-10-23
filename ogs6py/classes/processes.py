@@ -9,7 +9,7 @@ Copyright (c) 2012-2021, OpenGeoSys Community (http://www.opengeosys.org)
 # pylint: disable=C0103, R0902, R0914, R0913
 from ogs6py.classes import build_tree
 
-class Processes(build_tree.BuildTree):
+class Processes():
     """
     Class for managing the processes section in the project file.
     """
